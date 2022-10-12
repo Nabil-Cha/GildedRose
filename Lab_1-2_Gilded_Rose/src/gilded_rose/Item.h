@@ -13,6 +13,8 @@
 #include <vector>
 using namespace std;
 
+enum ItemType { LEGENDARY, CONJURED, MATURING, EXPIRING, NORMAL };
+
 class Item {
 public:
   string name;
@@ -20,6 +22,7 @@ public:
   int quality;
   Item(std::string name, int sellIn, int quality) : name(name), sellIn(sellIn), quality(quality)
   {};
+  ItemType typeOf() const;
 };
 
 #endif // ITEM_H
