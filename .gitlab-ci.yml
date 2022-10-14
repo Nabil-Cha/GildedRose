@@ -70,7 +70,7 @@ pages:
     - cd Lab_1-2_Gilded_Rose
     - mkdir public
     - cp src/index.html public/
-    - mv report.txt public/
+    - mv ../report.txt public/
   artifacts:
     paths:
       - public
