@@ -52,7 +52,6 @@ test:
   artifacts:
     paths:
       - report.txt
-      - report.xml
     when: always
     reports:
       junit: report.xml
