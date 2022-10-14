@@ -69,9 +69,8 @@ pages:
     - test
   script:
     - mkdir public
-    - cd Lab_1-2_Gilded_Rose
-    - cp src/index.html ../public/
-    - mv ../report.txt ../public/
+    - cp Lab_1-2_Gilded_Rose/src/index.html ./public/
+    - mv report.txt ./public/
   artifacts:
     paths:
       - public
