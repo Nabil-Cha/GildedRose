@@ -44,7 +44,7 @@ test:
     - set +e # Disable exit on error
     - TZ='Europe/Berlin' date > report.txt
     - cd Lab_1-2_Gilded_Rose
-    - ./src/gilded_rose/OOAD_Gilded_Rose_Tests >> report.txt 2>&1
+    - ./src/gilded_rose/OOAD_Gilded_Rose_Tests >> report.txt 2>&1 || true
     - ./src/gilded_rose/OOAD_Gilded_Rose_Tests --gtest_output="xml:report.xml"
   allow_failure: true
   artifacts:
