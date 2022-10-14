@@ -28,8 +28,8 @@ build:
   #   - g++ helloworld.cpp -o mybinary
   artifacts:
     paths:
-      - src/gilded_rose/gilded_rose_tests
-      - src/gilded_rose/gilded_rose_app
+      - Lab_1-2_Gilded_Rose/src/gilded_rose/gilded_rose_tests
+      - Lab_1-2_Gilded_Rose/src/gilded_rose/gilded_rose_app
   only:
     refs:
       - branches
@@ -43,6 +43,7 @@ test:
   script:
     - set +e # Disable exit on error
     - TZ='Europe/Berlin' date > report.txt
+    - cd Lab_1-2_Gilded_Rose
     - ./src/gilded_rose/gilded_rose_tests >> report.txt 2>&1
     - ./src/gilded_rose/gilded_rose_tests --gtest_output="xml:report.xml"
   allow_failure: true
