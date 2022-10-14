@@ -51,6 +51,7 @@ test:
   artifacts:
     paths:
       - report.txt
+      - report.xml
     when: always
     reports:
       junit: report.xml
@@ -66,6 +67,7 @@ pages:
   dependencies:
     - test
   script:
+    - cd Lab_1-2_Gilded_Rose
     - mkdir public
     - cp src/index.html public/
     - mv report.txt public/
