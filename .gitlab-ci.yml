@@ -46,6 +46,7 @@ test:
     - cd Lab_1-2_Gilded_Rose
     - ./src/gilded_rose/OOAD_Gilded_Rose_Tests >> report.txt 2>&1 || true
     - ./src/gilded_rose/OOAD_Gilded_Rose_Tests --gtest_output="xml:report.xml"
+    - ls -al
   allow_failure: true
   artifacts:
     paths:
