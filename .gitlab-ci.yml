@@ -1,0 +1,80 @@
+# This file is a template, and might need editing before it works on your project.
+# You can copy and paste this template into a new `.gitlab-ci.yml` file.
+# You should not add this template to an existing `.gitlab-ci.yml` file by using the `include:` keyword.
+#
+# To contribute improvements to CI/CD templates, please follow the Development guide at:
+# https://docs.gitlab.com/ee/development/cicd/templates.html
+# This specific template is located at:
+# https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/C++.gitlab-ci.yml
+
+# use the official gcc image, based on debian
+# can use versions as well, like gcc:5.2
+# see https://hub.docker.com/_/gcc/
+
+image: gcc
+
+build:
+  stage: build
+  # instead of calling g++ directly you can also use some build toolkit like make
+  # install the necessary build tools when needed
+  before_script:
+      - apt update && apt -y install make autoconf cmake
+  script:
+     - pwd
+     - cmake .
+     - cmake --build .
+  #    - ls -al src
+  #    - ls -al src/gilded_rose  
+  #   - g++ helloworld.cpp -o mybinary
+  artifacts:
+    paths:
+      - src/gilded_rose/gilded_rose_tests
+      - src/gilded_rose/gilded_rose_app
+  only:
+    refs:
+      - branches
+    changes:
+      - ".gitlab-ci.yml"
+      - "Lab_1-2_Gilded_Rose/**/*"
+#
+# run tests using the binary built before
+test:
+  stage: test
+  script:
+    - set +e # Disable exit on error
+    - TZ='Europe/Berlin' date > report.txt
+    - ./src/gilded_rose/gilded_rose_tests >> report.txt 2>&1
+    - ./src/gilded_rose/gilded_rose_tests --gtest_output="xml:report.xml"
+  allow_failure: true
+  artifacts:
+    paths:
+      - report.txt
+    when: always
+    reports:
+      junit: report.xml
+  only:
+    refs:
+      - branches
+    changes:
+      - ".gitlab-ci.yml"
+      - "Lab_1-2_Gilded_Rose/**/*"
+
+pages:
+  stage: deploy
+  dependencies:
+    - test
+  script:
+    - mkdir public
+    - cp src/index.html public/
+    - mv report.txt public/
+  artifacts:
+    paths:
+      - public
+    expire_in: 30 days
+  only:
+    refs:
+      - branches
+    changes:
+      - ".gitlab-ci.yml"
+      - "Lab_1-2_Gilded_Rose/**/*"
+
