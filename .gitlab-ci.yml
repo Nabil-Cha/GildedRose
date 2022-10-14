@@ -24,8 +24,8 @@ build:
      - cmake .
      - cmake --build .
   #    - ls -al src
-     - ls -al src/gilded_rose  
-  #   - g++ helloworld.cpp -o mybinary
+  #    - ls -al src/gilded_rose  
+
   artifacts:
     paths:
       - Lab_1-2_Gilded_Rose/src/gilded_rose/OOAD_Gilded_Rose
@@ -44,10 +44,10 @@ test:
     - set +e # Disable exit on error
     - TZ='Europe/Berlin' date > report.txt
     - cd Lab_1-2_Gilded_Rose
-    - ./src/gilded_rose/OOAD_Gilded_Rose_Tests >> report.txt 2>&1
+    - ./src/gilded_rose/OOAD_Gilded_Rose_Tests >> ../report.txt 2>&1
     - ./src/gilded_rose/OOAD_Gilded_Rose_Tests --gtest_output="xml:report.xml"
-    - ls -al
-    - cp report.xml ..
+  #  - ls -al
+    - mv report.xml ..
   allow_failure: true
   artifacts:
     paths:
