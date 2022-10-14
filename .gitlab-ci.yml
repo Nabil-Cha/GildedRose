@@ -20,7 +20,7 @@ build:
   before_script:
       - apt update && apt -y install make autoconf cmake
   script:
-     - pwd
+     - cd ./Lab_1-2_Gilded_Rose
      - cmake .
      - cmake --build .
   #    - ls -al src
