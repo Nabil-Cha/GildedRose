@@ -24,7 +24,7 @@ build:
      - cmake .
      - cmake --build .
   #    - ls -al src
-  #    - ls -al src/gilded_rose  
+      - ls -al src/gilded_rose  
   #   - g++ helloworld.cpp -o mybinary
   artifacts:
     paths:
