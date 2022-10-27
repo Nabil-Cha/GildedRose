@@ -2,6 +2,12 @@
 
 GildedRose::GildedRose(vector<Item*> & items) : items(items)
 {}
+
+GildedRose::~GildedRose() {
+  for (auto & item : items) {
+    delete item;
+  }
+}
     
 void GildedRose::updateQuality()
 {
