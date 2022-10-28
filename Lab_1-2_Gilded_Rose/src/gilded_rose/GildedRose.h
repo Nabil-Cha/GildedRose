@@ -11,5 +11,6 @@ public:
     GildedRose(vector<Item*> & items);
     Item* createItem(string,int,int) const;
     void updateQuality();
+    virtual ~GildedRose();
 };
 
