@@ -12,6 +12,10 @@ about: Template for evaluation of lab results
 - [ ] Repeating code for incrementing and decrementing the quality (including boundary check) replaced by method?
 - [ ] For-Loop replaced by For-Each-Loop (without index)?
 
+# Preparation for inheritance
+- [ ] *item->name* was replaced by *item->typeOf()*
+- [ ] updateQuality() contains 5 disjoint if's
+
 # General
 - [ ] Code published in time?
 - [ ] Code uses a consistent style? (e.g. Reformat does not change a thing)
