@@ -23,9 +23,8 @@ about: Template for evaluation of lab results
 
 
 # Preparation Lab3
-- [ ] *_preparation.pdf* contains a class diagram and a sequence diagram?
-- [ ] The class diagram fulfills the basic expectations (details will be checked after the lab)
-- [ ] The sequence diagram fulfills the basic expectations (details will be checked after the lab)
+- [ ] The class diagram *_Preparation_CD.pdf* fulfills the basic expectations (details will be checked after the lab)
+- [ ] The sequence diagram *_Preparation_SQD.pdf* fulfills the basic expectations (details will be checked after the lab)
 
 # Comments / Hints
 - 
