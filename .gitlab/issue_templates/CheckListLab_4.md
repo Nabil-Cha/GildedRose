@@ -10,20 +10,16 @@ about: Template for evaluation of lab results
 - [ ] sub-classes implement 'calculateRoute()'
 - [ ] Diagram complete and follows UML standard
 
-# Expected Results for Class Diagram "Navigation using Strategy Pattern" (*\_Preparation_Strategy_CD.pdf*)
+# Expected Results for Class Diagram "Navigation using Strategy Pattern with 2 Strategies" (*\_Preparation_Strategy_CD.pdf*)
 - [ ] Class Navigation is *not* abstract anymore and contains 3 methods (but not calculateRoute anymore)
-- [ ] Constructor of Navigation expects NavStrategy
+- [ ] Constructor of Navigation expects NavStrategy and DisplayStrategy
+- [ ] Class Navigation has a NavStrategy and and DisplayStrategy (aggregation) and two setters
 - [ ] Interface NavStrategy declares abstract method *calculateRoute*
-- [ ] Navigation has a NavStrategy
-- [ ] implements-relationships to 3 sub-classes (NaviFast, Navi...)
-- [ ] sub-classes implement 'calculateRoute()'
-- [ ] Diagram complete and follows UML standard
-
-# Expected Results for Class Diagram "Navigation using Strategy Pattern with 2 Strategies" (*\_Followup_Strategy_CD.pdf*)
-- [ ] At class Navigation: Second aggregation, second setter and second parameter of constructor for DisplayStrategy
+- [ ] Implements-relationships to 3 sub-classes (NaviFast, Navi...)
+- [ ] Sub-classes implement 'calculateRoute()'
 - [ ] Interface DisplayStrategy declares abstract method *display*
-- [ ] New implements-relationships to 2 sub-classes (2D, 3D)
-- [ ] sub-classes implement 'display()'
+- [ ] Implements-relationships to 2 sub-classes (2D, 3D)
+- [ ] Sub-classes implement 'display()'
 - [ ] Diagram complete and follows UML standard
 
 # Code of Lab4

@@ -11,7 +11,7 @@ about: Template for evaluation of lab results
 - [ ] Booking as *association class* between Trip and Participant
 - [ ] Diagram complete and follows UML standard
 
-# Expected Results for UML Class Diagram from Preparation
+# Expected Results for UML Sequence Diagram from Preparation
 - [ ] 4 objects available at beginning; Ebook-Object created with constructor
 - [ ] Realized that a parameter for the name is missing in the constructor of Ebook?
 - [ ] Method *borrow* includes *getPrice* (private!) and *charge*
@@ -33,7 +33,7 @@ about: Template for evaluation of lab results
 # Expected Results for UML Sequence Diagram of Observer (*\_Preparation_SQD.pdf*)
 - [ ] 4 objects already existing at start (main, systemBattery, batteryApp and batteryLogger)
 - [ ] *setBattery* changes the state of the concrete subject *systemBattery* and this starts *notify*
-- [ ] *notify* starts *update* for every observer and returns later
+- [ ] *notify* starts *update* for both observers (batteryApp and batteryLogger) and returns later
 - [ ] *Observers* call *getData* within *update*
 - [ ] *cout* to main after *getData* as asynchronous call
 - [ ] Stacking of activation bars is correct
