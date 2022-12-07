@@ -31,7 +31,7 @@ about: Template for evaluation of lab results
 - [ ] main-File creates and switches strategy objects?
 
 # Preparation Lab5
-- ??? tbd
+- The task *LSP and the Gilded Rose* will be checked with the follow-up of the next lab
 
 # Comments / Hints
 - 

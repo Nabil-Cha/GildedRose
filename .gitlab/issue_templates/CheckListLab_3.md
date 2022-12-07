@@ -20,7 +20,7 @@ about: Template for evaluation of lab results
 - [ ] All synchronous messages have a method call, an activation bar and a return
 - [ ] Diagram complete and follows UML standard
 
-# Expected Results for  UML Class Diagram of Observer (*\_Preparation_CD.pdf*)
+# Expected Results for UML Class Diagram of Observer (*\_Preparation_CD.pdf*)
 - [ ] Subject as abstract class with attach, detach and notify
 - [ ] Observer as an Interface with abstract method *update*
 - [ ] SystemBattery with setter and getter inherits from Subject
