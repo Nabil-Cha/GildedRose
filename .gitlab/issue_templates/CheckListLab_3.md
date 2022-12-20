@@ -49,7 +49,15 @@ about: Template for evaluation of lab results
 - [ ] UML Class Diagram "Navigation using Strategy Pattern" (*\_Preparation_Strategy_CD.pdf*) fulfills the basic expectations (details will be checked with the next lab)
 
 # Comments / Hints
-- 
+Preparation CD:
+
+Preparation SQD:
+
+Observer CD:
+
+Observer SQD:
+
+Code:
 
 # Result (traffic light rating)
 - 
