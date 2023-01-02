@@ -49,9 +49,9 @@ about: Template for evaluation of lab results
 - [ ] UML Class Diagram "Navigation using Strategy Pattern" (_Navigation_Strategy_CD.pdf*) fulfills the basic expectations (Abstract class implemented by sub-classes)
 
 # Comments / Hints
-Preparation CD:
+Preparation _Navigation_Inheritance_CD:
 
-Preparation SQD:
+Preparation _Navigation_Strategy_CD:
 
 Observer CD:
 
