@@ -24,8 +24,8 @@ about: Template for evaluation of lab results
 
 # Preparation Lab3
 - [ ] Results published in time?
-- [ ] The class diagram *_Preparation_CD.pdf* fulfills the basic expectations (details will be checked with the next lab)
-- [ ] The sequence diagram *_Preparation_SQD.pdf* fulfills the basic expectations (details will be checked with the next lab)
+- [ ] The class diagram *_Travel_Company_CD.pdf* fulfills the basic expectations (details will be checked with the next lab)
+- [ ] The sequence diagram *_Book_Borrowing_SQD.pdf* fulfills the basic expectations (details will be checked with the next lab)
 
 # Comments / Hints
 - 

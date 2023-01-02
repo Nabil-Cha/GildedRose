@@ -4,13 +4,13 @@ about: Template for evaluation of lab results
 
 ---
 
-# Expected Results for Class Diagram "Navigation using Inheritance" (*\_Preparation_Navigation_CD.pdf*) 
+# Expected Results for Class Diagram "Navigation using Inheritance" (*_Navigation_Inheritance_CD.pdf*) 
 - [ ] Class Navigation is abstract and contains 3 methods; *calculateRoute()* is abstract
 - [ ] inheritance relationships to 3 sub-classes (NaviFast, Navi...)
 - [ ] sub-classes implement 'calculateRoute()'
 - [ ] Diagram complete and follows UML standard
 
-# Expected Results for Class Diagram "Navigation using Strategy Pattern with 2 Strategies" (*\_Preparation_Strategy_CD.pdf*)
+# Expected Results for Class Diagram "Navigation using Strategy Pattern with 2 Strategies" (*_Navigation_Strategy_CD.pdf*)
 - [ ] Class Navigation is *not* abstract anymore and contains 3 methods (but not calculateRoute anymore)
 - [ ] Constructor of Navigation expects NavStrategy and DisplayStrategy
 - [ ] Class Navigation has a NavStrategy and and DisplayStrategy (aggregation) and two setters

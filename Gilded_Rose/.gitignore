@@ -1,6 +1,7 @@
 **/.idea
 **/_deps
 **/cmake-build*
+**/third_party
 
 #Binaries
 OOAD_Gilded_Rose
