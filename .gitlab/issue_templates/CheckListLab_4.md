@@ -34,7 +34,11 @@ about: Template for evaluation of lab results
 - The task *LSP and the Gilded Rose* will be checked with the follow-up of the next lab
 
 # Comments / Hints
-- 
+Navigation Inheritance:
+
+Navigation Strategy:
+
+Code:
 
 # Result (traffic light rating)
 - 
