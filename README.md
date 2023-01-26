@@ -1,11 +1,10 @@
-# Software Analysis And Design - Lab-Project
+Dear students,
 
-This is the GitLab-Project of **LAST_NAME_1** and **LAST_NAME_2** for the attestation of the OOAD lab.
+this is the GitLab-Project for the lab of OOAD. It contains code, that you will need for the exercises of the lab.
 
-*or*
+You have to commit your preparation and your follow-up of the exercises into this project. 
+Based on those results you will get the attestation for the lab.
 
-This is the personal GitLab-Project of **LAST_NAME**. For the attestation see the project of my peer **LAST_NAME_2**.
-
-Enjoy
+Be proud of your software!
 
 Ralf Hahn
