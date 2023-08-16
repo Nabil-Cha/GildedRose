@@ -1,4 +1,4 @@
-:warning: **Always open one of the subfolders in your IDE (e.g. CLion) NOT the complete Gitlab project!**
+:warning: Always open **one of the subfolders** in your IDE (e.g. CLion) **NOT** the complete Gitlab folder! :warning:
 
 Dear students,
 
