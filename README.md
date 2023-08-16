@@ -1,3 +1,5 @@
+:warning: **Always open one of the subfolders in your IDE (e.g. CLion) NOT the complete Gitlab project!**
+
 Dear students,
 
 this is the GitLab-Project for the lab of OOAD. It contains code, that you will need for the exercises of the lab.
