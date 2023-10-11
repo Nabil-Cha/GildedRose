@@ -4,11 +4,6 @@
 
 using namespace std;
 
-ostream& operator<<(ostream& s, Item& item)
-{
-  s << item.name << ", " << item.sellIn << ", " << item.quality;
-  return s;
-}
 
 int main()
 {
