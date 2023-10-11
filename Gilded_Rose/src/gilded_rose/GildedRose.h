@@ -12,5 +12,5 @@ public:
     Item* createItem(string,int,int) const;
     void updateQuality();
     virtual ~GildedRose();
-};
 
+};

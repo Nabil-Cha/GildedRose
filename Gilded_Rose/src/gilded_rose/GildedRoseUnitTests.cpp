@@ -5,7 +5,7 @@
 
 #define TEST_CONJURED_ITEMS
 
-TEST(GildedRoseTest, Day01) {
+ TEST(GildedRoseTest, Day01) {
   vector<Item*> items;
   GildedRose G(items);
 
@@ -19,37 +19,14 @@ TEST(GildedRoseTest, Day01) {
   items.push_back(G.createItem("Backstage passes to a TAFKAL80ETC concert", 5, 49));
 
   G.updateQuality();
-  EXPECT_EQ("+5 Dexterity Vest", G.items[0]->name);
-  EXPECT_EQ(9, G.items[0]->sellIn);
-  EXPECT_EQ(19, G.items[0]->quality);
-
-  EXPECT_EQ("Aged Brie", G.items[1]->name);
-  EXPECT_EQ(1, G.items[1]->sellIn);
-  EXPECT_EQ(1, G.items[1]->quality);
-
-  EXPECT_EQ("Elixir of the Mongoose", G.items[2]->name);
-  EXPECT_EQ(4, G.items[2]->sellIn);
-  EXPECT_EQ(6, G.items[2]->quality);
-
-  EXPECT_EQ("Sulfuras, Hand of Ragnaros", G.items[3]->name);
-  EXPECT_EQ(0, G.items[3]->sellIn);
-  EXPECT_EQ(80, G.items[3]->quality);
-
-  EXPECT_EQ("Sulfuras, Hand of Ragnaros", G.items[4]->name);
-  EXPECT_EQ(-1, G.items[4]->sellIn);
-  EXPECT_EQ(80, G.items[4]->quality);
-
-  EXPECT_EQ("Backstage passes to a TAFKAL80ETC concert", G.items[5]->name);
-  EXPECT_EQ(14, G.items[5]->sellIn);
-  EXPECT_EQ(21, G.items[5]->quality);
-
-  EXPECT_EQ("Backstage passes to a TAFKAL80ETC concert", G.items[6]->name);
-  EXPECT_EQ(9, G.items[6]->sellIn);
-  EXPECT_EQ(50, G.items[6]->quality);
-
-  EXPECT_EQ("Backstage passes to a TAFKAL80ETC concert", G.items[7]->name);
-  EXPECT_EQ(4, G.items[7]->sellIn);
-  EXPECT_EQ(50, G.items[7]->quality);
+  EXPECT_TRUE(G.items[0]->equals("+5 Dexterity Vest",9,19));
+  EXPECT_TRUE(G.items[1]->equals("Aged Brie",1,1));
+  EXPECT_TRUE(G.items[2]->equals("Elixir of the Mongoose",4,6));
+  EXPECT_TRUE(G.items[3]->equals("Sulfuras, Hand of Ragnaros",0,80));
+  EXPECT_TRUE(G.items[4]->equals("Sulfuras, Hand of Ragnaros", -1, 80));
+  EXPECT_TRUE(G.items[5]->equals("Backstage passes to a TAFKAL80ETC concert", 14, 21));
+  EXPECT_TRUE(G.items[6]->equals("Backstage passes to a TAFKAL80ETC concert", 9, 50));
+  EXPECT_TRUE(G.items[7]->equals("Backstage passes to a TAFKAL80ETC concert", 4, 50));
 }
 
 TEST(GildedRoseTest, Day02) {
@@ -68,37 +45,14 @@ TEST(GildedRoseTest, Day02) {
   G.updateQuality();
   G.updateQuality();
 
-  EXPECT_EQ("+5 Dexterity Vest", G.items[0]->name);
-  EXPECT_EQ(8, G.items[0]->sellIn);
-  EXPECT_EQ(18, G.items[0]->quality);
-
-  EXPECT_EQ("Aged Brie", G.items[1]->name);
-  EXPECT_EQ(0, G.items[1]->sellIn);
-  EXPECT_EQ(2, G.items[1]->quality);
-
-  EXPECT_EQ("Elixir of the Mongoose", G.items[2]->name);
-  EXPECT_EQ(3, G.items[2]->sellIn);
-  EXPECT_EQ(5, G.items[2]->quality);
-
-  EXPECT_EQ("Sulfuras, Hand of Ragnaros", G.items[3]->name);
-  EXPECT_EQ(0, G.items[3]->sellIn);
-  EXPECT_EQ(80, G.items[3]->quality);
-
-  EXPECT_EQ("Sulfuras, Hand of Ragnaros", G.items[4]->name);
-  EXPECT_EQ(-1, G.items[4]->sellIn);
-  EXPECT_EQ(80, G.items[4]->quality);
-
-  EXPECT_EQ("Backstage passes to a TAFKAL80ETC concert", G.items[5]->name);
-  EXPECT_EQ(13, G.items[5]->sellIn);
-  EXPECT_EQ(22, G.items[5]->quality);
-
-  EXPECT_EQ("Backstage passes to a TAFKAL80ETC concert", G.items[6]->name);
-  EXPECT_EQ(8, G.items[6]->sellIn);
-  EXPECT_EQ(50, G.items[6]->quality);
-
-  EXPECT_EQ("Backstage passes to a TAFKAL80ETC concert", G.items[7]->name);
-  EXPECT_EQ(3, G.items[7]->sellIn);
-  EXPECT_EQ(50, G.items[7]->quality);
+  EXPECT_TRUE(G.items[0]->equals("+5 Dexterity Vest", 8, 18));
+  EXPECT_TRUE(G.items[1]->equals("Aged Brie", 0, 2));
+  EXPECT_TRUE(G.items[2]->equals("Elixir of the Mongoose", 3, 5));
+  EXPECT_TRUE(G.items[3]->equals("Sulfuras, Hand of Ragnaros", 0, 80));
+  EXPECT_TRUE(G.items[4]->equals("Sulfuras, Hand of Ragnaros", -1, 80));
+  EXPECT_TRUE(G.items[5]->equals("Backstage passes to a TAFKAL80ETC concert", 13, 22));
+  EXPECT_TRUE(G.items[6]->equals("Backstage passes to a TAFKAL80ETC concert", 8, 50));
+  EXPECT_TRUE(G.items[7]->equals("Backstage passes to a TAFKAL80ETC concert", 3, 50));
 }
 
 TEST(GildedRoseTest, Day05) {
@@ -120,37 +74,14 @@ TEST(GildedRoseTest, Day05) {
     G.updateQuality();
   }
 
-  EXPECT_EQ("+5 Dexterity Vest", G.items[0]->name);
-  EXPECT_EQ(5, G.items[0]->sellIn);
-  EXPECT_EQ(15, G.items[0]->quality);
-
-  EXPECT_EQ("Aged Brie", G.items[1]->name);
-  EXPECT_EQ(-3, G.items[1]->sellIn);
-  EXPECT_EQ(8, G.items[1]->quality);
-
-  EXPECT_EQ("Elixir of the Mongoose", G.items[2]->name);
-  EXPECT_EQ(0, G.items[2]->sellIn);
-  EXPECT_EQ(2, G.items[2]->quality);
-
-  EXPECT_EQ("Sulfuras, Hand of Ragnaros", G.items[3]->name);
-  EXPECT_EQ(0, G.items[3]->sellIn);
-  EXPECT_EQ(80, G.items[3]->quality);
-
-  EXPECT_EQ("Sulfuras, Hand of Ragnaros", G.items[4]->name);
-  EXPECT_EQ(-1, G.items[4]->sellIn);
-  EXPECT_EQ(80, G.items[4]->quality);
-
-  EXPECT_EQ("Backstage passes to a TAFKAL80ETC concert", G.items[5]->name);
-  EXPECT_EQ(10, G.items[5]->sellIn);
-  EXPECT_EQ(25, G.items[5]->quality);
-
-  EXPECT_EQ("Backstage passes to a TAFKAL80ETC concert", G.items[6]->name);
-  EXPECT_EQ(5, G.items[6]->sellIn);
-  EXPECT_EQ(50, G.items[6]->quality);
-
-  EXPECT_EQ("Backstage passes to a TAFKAL80ETC concert", G.items[7]->name);
-  EXPECT_EQ(0, G.items[7]->sellIn);
-  EXPECT_EQ(50, G.items[7]->quality);
+  EXPECT_TRUE(G.items[0]->equals("+5 Dexterity Vest", 5, 15));
+  EXPECT_TRUE(G.items[1]->equals("Aged Brie", -3, 8));
+  EXPECT_TRUE(G.items[2]->equals("Elixir of the Mongoose", 0, 2));
+  EXPECT_TRUE(G.items[3]->equals("Sulfuras, Hand of Ragnaros", 0, 80));
+  EXPECT_TRUE(G.items[4]->equals("Sulfuras, Hand of Ragnaros", -1, 80));
+  EXPECT_TRUE(G.items[5]->equals("Backstage passes to a TAFKAL80ETC concert", 10, 25));
+  EXPECT_TRUE(G.items[6]->equals("Backstage passes to a TAFKAL80ETC concert", 5, 50));
+  EXPECT_TRUE(G.items[7]->equals("Backstage passes to a TAFKAL80ETC concert", 0, 50));
 }
 
 TEST(GildedRoseTest, Day20) {
@@ -172,37 +103,14 @@ TEST(GildedRoseTest, Day20) {
     G.updateQuality();
   }
 
-  EXPECT_EQ("+5 Dexterity Vest", G.items[0]->name);
-  EXPECT_EQ(-10, G.items[0]->sellIn);
-  EXPECT_EQ(0, G.items[0]->quality);
-
-  EXPECT_EQ("Aged Brie", G.items[1]->name);
-  EXPECT_EQ(-18, G.items[1]->sellIn);
-  EXPECT_EQ(38, G.items[1]->quality);
-
-  EXPECT_EQ("Elixir of the Mongoose", G.items[2]->name);
-  EXPECT_EQ(-15, G.items[2]->sellIn);
-  EXPECT_EQ(0, G.items[2]->quality);
-
-  EXPECT_EQ("Sulfuras, Hand of Ragnaros", G.items[3]->name);
-  EXPECT_EQ(0, G.items[3]->sellIn);
-  EXPECT_EQ(80, G.items[3]->quality);
-
-  EXPECT_EQ("Sulfuras, Hand of Ragnaros", G.items[4]->name);
-  EXPECT_EQ(-1, G.items[4]->sellIn);
-  EXPECT_EQ(80, G.items[4]->quality);
-
-  EXPECT_EQ("Backstage passes to a TAFKAL80ETC concert", G.items[5]->name);
-  EXPECT_EQ(-5, G.items[5]->sellIn);
-  EXPECT_EQ(0, G.items[5]->quality);
-
-  EXPECT_EQ("Backstage passes to a TAFKAL80ETC concert", G.items[6]->name);
-  EXPECT_EQ(-10, G.items[6]->sellIn);
-  EXPECT_EQ(0, G.items[6]->quality);
-
-  EXPECT_EQ("Backstage passes to a TAFKAL80ETC concert", G.items[7]->name);
-  EXPECT_EQ(-15, G.items[7]->sellIn);
-  EXPECT_EQ(0, G.items[7]->quality);
+  EXPECT_TRUE(G.items[0]->equals("+5 Dexterity Vest", -10, 0));
+  EXPECT_TRUE(G.items[1]->equals("Aged Brie", -18, 38));
+  EXPECT_TRUE(G.items[2]->equals("Elixir of the Mongoose", -15, 0));
+  EXPECT_TRUE(G.items[3]->equals("Sulfuras, Hand of Ragnaros", 0, 80));
+  EXPECT_TRUE(G.items[4]->equals("Sulfuras, Hand of Ragnaros", -1, 80));
+  EXPECT_TRUE(G.items[5]->equals("Backstage passes to a TAFKAL80ETC concert", -5, 0));
+  EXPECT_TRUE(G.items[6]->equals("Backstage passes to a TAFKAL80ETC concert", -10, 0));
+  EXPECT_TRUE(G.items[7]->equals("Backstage passes to a TAFKAL80ETC concert", -15, 0));
 }
 
 TEST(GildedRoseTest, Day30) {
@@ -224,37 +132,14 @@ TEST(GildedRoseTest, Day30) {
     G.updateQuality();
   }
 
-  EXPECT_EQ("+5 Dexterity Vest", G.items[0]->name);
-  EXPECT_EQ(-20, G.items[0]->sellIn);
-  EXPECT_EQ(0, G.items[0]->quality);
-
-  EXPECT_EQ("Aged Brie", G.items[1]->name);
-  EXPECT_EQ(-28, G.items[1]->sellIn);
-  EXPECT_EQ(50, G.items[1]->quality);
-
-  EXPECT_EQ("Elixir of the Mongoose", G.items[2]->name);
-  EXPECT_EQ(-25, G.items[2]->sellIn);
-  EXPECT_EQ(0, G.items[2]->quality);
-
-  EXPECT_EQ("Sulfuras, Hand of Ragnaros", G.items[3]->name);
-  EXPECT_EQ(0, G.items[3]->sellIn);
-  EXPECT_EQ(80, G.items[3]->quality);
-
-  EXPECT_EQ("Sulfuras, Hand of Ragnaros", G.items[4]->name);
-  EXPECT_EQ(-1, G.items[4]->sellIn);
-  EXPECT_EQ(80, G.items[4]->quality);
-
-  EXPECT_EQ("Backstage passes to a TAFKAL80ETC concert", G.items[5]->name);
-  EXPECT_EQ(-15, G.items[5]->sellIn);
-  EXPECT_EQ(0, G.items[5]->quality);
-
-  EXPECT_EQ("Backstage passes to a TAFKAL80ETC concert", G.items[6]->name);
-  EXPECT_EQ(-20, G.items[6]->sellIn);
-  EXPECT_EQ(0, G.items[6]->quality);
-
-  EXPECT_EQ("Backstage passes to a TAFKAL80ETC concert", G.items[7]->name);
-  EXPECT_EQ(-25, G.items[7]->sellIn);
-  EXPECT_EQ(0, G.items[7]->quality);
+  EXPECT_TRUE(G.items[0]->equals("+5 Dexterity Vest", -20, 0));
+  EXPECT_TRUE(G.items[1]->equals("Aged Brie", -28, 50));
+  EXPECT_TRUE(G.items[2]->equals("Elixir of the Mongoose", -25, 0));
+  EXPECT_TRUE(G.items[3]->equals("Sulfuras, Hand of Ragnaros", 0, 80));
+  EXPECT_TRUE(G.items[4]->equals("Sulfuras, Hand of Ragnaros", -1, 80));
+  EXPECT_TRUE(G.items[5]->equals("Backstage passes to a TAFKAL80ETC concert", -15, 0));
+  EXPECT_TRUE(G.items[6]->equals("Backstage passes to a TAFKAL80ETC concert", -20, 0));
+  EXPECT_TRUE(G.items[7]->equals("Backstage passes to a TAFKAL80ETC concert", -25, 0));
 }
 
 #ifdef TEST_CONJURED_ITEMS
@@ -272,8 +157,7 @@ TEST(NewConjuredItemsTest, Day01) {
   }
   cout << "\"Conjured\" items degrade in Quality twice as fast as normal items";
 
-  EXPECT_EQ("Conjured Mana Cake", G.items[0]->name);
-  EXPECT_EQ(4, G.items[0]->quality);
+  EXPECT_TRUE(G.items[0]->equals("Conjured Mana Cake",2,4));
 }
 
 TEST(NewConjuredItemsTest, Day02) {
@@ -288,8 +172,7 @@ TEST(NewConjuredItemsTest, Day02) {
     G.updateQuality();
   }
 
-  EXPECT_EQ("Conjured Mana Cake", G.items[0]->name);
-  EXPECT_EQ(2, G.items[0]->quality);
+  EXPECT_TRUE(G.items[0]->equals("Conjured Mana Cake",1,2));
 }
 
 TEST(NewConjuredItemsTest, Day05) {
@@ -304,8 +187,7 @@ TEST(NewConjuredItemsTest, Day05) {
     G.updateQuality();
   }
 
-  EXPECT_EQ("Conjured Mana Cake", G.items[0]->name);
-  EXPECT_EQ(0, G.items[0]->quality);
+  EXPECT_TRUE(G.items[0]->equals("Conjured Mana Cake",-2,0));
 }
 
 TEST(NewConjuredItemsTest, Day20) {
@@ -320,8 +202,7 @@ TEST(NewConjuredItemsTest, Day20) {
     G.updateQuality();
   }
 
-  EXPECT_EQ("Conjured Mana Cake", G.items[0]->name);
-  EXPECT_EQ(0, G.items[0]->quality);
+  EXPECT_TRUE(G.items[0]->equals("Conjured Mana Cake",-17,0));
 }
 
 TEST(NewConjuredItemsTest, Day30) {
@@ -336,7 +217,6 @@ TEST(NewConjuredItemsTest, Day30) {
     G.updateQuality();
   }
 
-  EXPECT_EQ("Conjured Mana Cake", G.items[0]->name);
-  EXPECT_EQ(0, G.items[0]->quality);
+  EXPECT_TRUE(G.items[0]->equals("Conjured Mana Cake",-27,0));
 }
 #endif
