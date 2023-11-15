@@ -167,6 +167,30 @@ TEST(GildedRoseTest, Day30) {
 
 }
 
+TEST(GildedRoseTest, MaturingItemLimitTests) {
+  vector<Item*> items;
+  GildedRose G(items);
+
+  items.push_back(G.createItem("Aged Brie", 0, 49));
+  items.push_back(G.createItem("Aged Brie", 0, 50));
+  items.push_back(G.createItem("Aged Brie", 1, 49));
+  items.push_back(G.createItem("Aged Brie", 1, 50));
+  items.push_back(G.createItem("Aged Brie", -1, 49));
+  items.push_back(G.createItem("Aged Brie", -1, 50));
+
+  G.updateQuality();
+
+  std::string s;
+  EXPECT_TRUE( (s = compareAndReportDifference(G.items[0], "Aged Brie",-1,50)) == "") << s;
+  EXPECT_TRUE( (s = compareAndReportDifference(G.items[1], "Aged Brie",-1,50)) == "") << s;
+  EXPECT_TRUE( (s = compareAndReportDifference(G.items[2], "Aged Brie",0,50)) == "") << s;
+  EXPECT_TRUE( (s = compareAndReportDifference(G.items[3], "Aged Brie",0,50)) == "") << s;
+  EXPECT_TRUE( (s = compareAndReportDifference(G.items[4], "Aged Brie",-2,50)) == "") << s;
+  EXPECT_TRUE( (s = compareAndReportDifference(G.items[5], "Aged Brie",-2,50)) == "") << s;
+
+}
+
+
 #ifdef TEST_CONJURED_ITEMS
 
 TEST(NewConjuredItemsTest, Day01) {
