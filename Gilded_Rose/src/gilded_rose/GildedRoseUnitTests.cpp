@@ -194,18 +194,22 @@ TEST(GildedRoseTest, ExpiringQuality) {
   vector<Item*> items;
   GildedRose G(items);
 
+  items.push_back(G.createItem("Normal", 1, 10));
   items.push_back(G.createItem("Normal", 0, 10));
   items.push_back(G.createItem("Normal", -1, 10));
+  items.push_back(G.createItem("Aged Brie", 1, 10));
   items.push_back(G.createItem("Aged Brie", 0, 10));
   items.push_back(G.createItem("Aged Brie", -1, 10));
 
   G.updateQuality();
 
   std::string s;
-  EXPECT_TRUE( (s = compareAndReportDifference(G.items[0], "Normal",-1,8)) == "") << s;
-  EXPECT_TRUE( (s = compareAndReportDifference(G.items[1], "Normal",-2,8)) == "") << s;
-  EXPECT_TRUE( (s = compareAndReportDifference(G.items[2], "Aged Brie",-1,12)) == "") << s;
-  EXPECT_TRUE( (s = compareAndReportDifference(G.items[3], "Aged Brie",-2,12)) == "") << s;
+  EXPECT_TRUE( (s = compareAndReportDifference(G.items[0], "Normal",0,9)) == "") << s;
+  EXPECT_TRUE( (s = compareAndReportDifference(G.items[1], "Normal",-1,8)) == "") << s;
+  EXPECT_TRUE( (s = compareAndReportDifference(G.items[2], "Normal",-2,8)) == "") << s;
+  EXPECT_TRUE( (s = compareAndReportDifference(G.items[3], "Aged Brie",0,11)) == "") << s;
+  EXPECT_TRUE( (s = compareAndReportDifference(G.items[4], "Aged Brie",-1,12)) == "") << s;
+  EXPECT_TRUE( (s = compareAndReportDifference(G.items[5], "Aged Brie",-2,12)) == "") << s;
 
 }
 
