@@ -27,9 +27,7 @@ public:
   ItemType typeOf() const;
 
   friend ostream& operator<<(ostream& os, const Item& item);
-
-  bool equals(const std::string name, int sellIn, int quality); 
-
+  friend bool operator==(const Item &item1, const Item &item2);
 
 protected:
 

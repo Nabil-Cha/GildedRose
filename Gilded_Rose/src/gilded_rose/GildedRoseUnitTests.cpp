@@ -6,14 +6,6 @@
 // #define TEST_CONJURED_ITEMS
 
 
-std::string compareAndReportDifference(Item *item, const std::string name, int sellIn, int quality) {
-  if (item->equals(name, sellIn, quality)) {
-    return "";
-  }
-  std::ostringstream result;
-  result << "Item " << *item << " not equal to " << name << ", " << sellIn << ", " << quality;
-  return result.str();
-}
 
 
 TEST(GildedRoseTest, Day01) {
@@ -31,14 +23,14 @@ TEST(GildedRoseTest, Day01) {
 
   G.updateQuality();
   std::string s;
-  EXPECT_TRUE( (s = compareAndReportDifference(G.items[0], "+5 Dexterity Vest",9,19)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[1],"Aged Brie",1,1)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[2],"Elixir of the Mongoose",4,6)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[3],"Sulfuras, Hand of Ragnaros",0,80)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[4],"Sulfuras, Hand of Ragnaros", -1, 80)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[5],"Backstage passes to a TAFKAL80ETC concert", 14, 21)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[6],"Backstage passes to a TAFKAL80ETC concert", 9, 50)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[7],"Backstage passes to a TAFKAL80ETC concert", 4, 50)) == "") << s;
+  EXPECT_EQ( *G.items[0], *G.createItem("+5 Dexterity Vest",9,19));
+  EXPECT_EQ( *G.items[1], *G.createItem("Aged Brie",1,1));
+  EXPECT_EQ( *G.items[2], *G.createItem("Elixir of the Mongoose",4,6));
+  EXPECT_EQ( *G.items[3], *G.createItem("Sulfuras, Hand of Ragnaros",0,80));
+  EXPECT_EQ( *G.items[4], *G.createItem("Sulfuras, Hand of Ragnaros", -1, 80));
+  EXPECT_EQ( *G.items[5], *G.createItem("Backstage passes to a TAFKAL80ETC concert", 14, 21));
+  EXPECT_EQ( *G.items[6], *G.createItem("Backstage passes to a TAFKAL80ETC concert", 9, 50));
+  EXPECT_EQ( *G.items[7], *G.createItem("Backstage passes to a TAFKAL80ETC concert", 4, 50));
 
 }
 
@@ -60,15 +52,14 @@ TEST(GildedRoseTest, Day02) {
 
   std::string s;
 
-  EXPECT_TRUE( (s = compareAndReportDifference(G.items[0], "+5 Dexterity Vest",8,18)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[1],"Aged Brie",0,2)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[2],"Elixir of the Mongoose",3,5)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[3],"Sulfuras, Hand of Ragnaros",0,80)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[4],"Sulfuras, Hand of Ragnaros", -1, 80)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[5],"Backstage passes to a TAFKAL80ETC concert", 13, 22)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[6],"Backstage passes to a TAFKAL80ETC concert", 8, 50)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[7],"Backstage passes to a TAFKAL80ETC concert", 3, 50)) == "") << s;
-
+  EXPECT_EQ( *G.items[0], *G.createItem("+5 Dexterity Vest",8,18));
+  EXPECT_EQ( *G.items[1], *G.createItem("Aged Brie",0,2));
+  EXPECT_EQ( *G.items[2], *G.createItem("Elixir of the Mongoose",3,5));
+  EXPECT_EQ( *G.items[3], *G.createItem("Sulfuras, Hand of Ragnaros",0,80));
+  EXPECT_EQ( *G.items[4], *G.createItem("Sulfuras, Hand of Ragnaros", -1, 80));
+  EXPECT_EQ( *G.items[5], *G.createItem("Backstage passes to a TAFKAL80ETC concert", 13, 22));
+  EXPECT_EQ( *G.items[6], *G.createItem("Backstage passes to a TAFKAL80ETC concert", 8, 50));
+  EXPECT_EQ( *G.items[7], *G.createItem("Backstage passes to a TAFKAL80ETC concert", 3, 50));
 
 }
 
@@ -91,16 +82,15 @@ TEST(GildedRoseTest, Day05) {
     G.updateQuality();
   }
 
-  std::string s;
 
-  EXPECT_TRUE( (s = compareAndReportDifference(G.items[0], "+5 Dexterity Vest",5,15)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[1],"Aged Brie",-3,8)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[2],"Elixir of the Mongoose",0,2)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[3],"Sulfuras, Hand of Ragnaros",0,80)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[4],"Sulfuras, Hand of Ragnaros", -1, 80)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[5],"Backstage passes to a TAFKAL80ETC concert", 10, 25)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[6],"Backstage passes to a TAFKAL80ETC concert", 5, 50)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[7],"Backstage passes to a TAFKAL80ETC concert", 0, 50)) == "") << s;
+  EXPECT_EQ( *G.items[0], *G.createItem("+5 Dexterity Vest",5,15));
+  EXPECT_EQ( *G.items[1], *G.createItem("Aged Brie",-3,8));
+  EXPECT_EQ( *G.items[2], *G.createItem("Elixir of the Mongoose",0,2));
+  EXPECT_EQ( *G.items[3], *G.createItem("Sulfuras, Hand of Ragnaros",0,80));
+  EXPECT_EQ( *G.items[4], *G.createItem("Sulfuras, Hand of Ragnaros", -1, 80));
+  EXPECT_EQ( *G.items[5], *G.createItem("Backstage passes to a TAFKAL80ETC concert", 10, 25));
+  EXPECT_EQ( *G.items[6], *G.createItem("Backstage passes to a TAFKAL80ETC concert", 5, 50));
+  EXPECT_EQ( *G.items[7], *G.createItem("Backstage passes to a TAFKAL80ETC concert", 0, 50));
 
 }
 
@@ -123,15 +113,14 @@ TEST(GildedRoseTest, Day20) {
     G.updateQuality();
   }
 
-  std::string s;
-  EXPECT_TRUE( (s = compareAndReportDifference(G.items[0], "+5 Dexterity Vest",-10,0)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[1],"Aged Brie",-18,38)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[2],"Elixir of the Mongoose",-15,0)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[3],"Sulfuras, Hand of Ragnaros",0,80)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[4],"Sulfuras, Hand of Ragnaros", -1, 80)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[5],"Backstage passes to a TAFKAL80ETC concert", -5, 0)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[6],"Backstage passes to a TAFKAL80ETC concert", -10, 0)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[7],"Backstage passes to a TAFKAL80ETC concert", -15, 0)) == "") << s;
+  EXPECT_EQ( *G.items[0], *G.createItem("+5 Dexterity Vest",-10,0));
+  EXPECT_EQ( *G.items[1], *G.createItem("Aged Brie",-18,38));
+  EXPECT_EQ( *G.items[2], *G.createItem("Elixir of the Mongoose",-15,0));
+  EXPECT_EQ( *G.items[3], *G.createItem("Sulfuras, Hand of Ragnaros",0,80));
+  EXPECT_EQ( *G.items[4], *G.createItem("Sulfuras, Hand of Ragnaros", -1, 80));
+  EXPECT_EQ( *G.items[5], *G.createItem("Backstage passes to a TAFKAL80ETC concert", -5, 0));
+  EXPECT_EQ( *G.items[6], *G.createItem("Backstage passes to a TAFKAL80ETC concert", -10, 0));
+  EXPECT_EQ( *G.items[7], *G.createItem("Backstage passes to a TAFKAL80ETC concert", -15, 0));
 
 }
 
@@ -155,14 +144,16 @@ TEST(GildedRoseTest, Day30) {
   }
 
   std::string s;
-  EXPECT_TRUE( (s = compareAndReportDifference(G.items[0], "+5 Dexterity Vest",-20,0)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[1],"Aged Brie",-28,50)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[2],"Elixir of the Mongoose",-25,0)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[3],"Sulfuras, Hand of Ragnaros",0,80)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[4],"Sulfuras, Hand of Ragnaros", -1, 80)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[5],"Backstage passes to a TAFKAL80ETC concert", -15, 0)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[6],"Backstage passes to a TAFKAL80ETC concert", -20, 0)) == "") << s;
-  EXPECT_TRUE( (s= compareAndReportDifference(G.items[7],"Backstage passes to a TAFKAL80ETC concert", -25, 0)) == "") << s;
+
+  EXPECT_EQ( *G.items[0], *G.createItem("+5 Dexterity Vest",-20,0));
+  EXPECT_EQ( *G.items[1], *G.createItem("Aged Brie",-28,50));
+  EXPECT_EQ( *G.items[2], *G.createItem("Elixir of the Mongoose",-25,0));
+  EXPECT_EQ( *G.items[3], *G.createItem("Sulfuras, Hand of Ragnaros",0,80));
+  EXPECT_EQ( *G.items[4], *G.createItem("Sulfuras, Hand of Ragnaros", -1, 80));
+  EXPECT_EQ( *G.items[5], *G.createItem("Backstage passes to a TAFKAL80ETC concert", -15, 0));
+  EXPECT_EQ( *G.items[6], *G.createItem("Backstage passes to a TAFKAL80ETC concert", -20, 0));
+  EXPECT_EQ( *G.items[7], *G.createItem("Backstage passes to a TAFKAL80ETC concert", -25, 0));
+
 
 
 }
@@ -181,13 +172,12 @@ TEST(GildedRoseTest, MaturingItemLimitTests) {
   G.updateQuality();
 
   std::string s;
-  EXPECT_TRUE( (s = compareAndReportDifference(G.items[0], "Aged Brie",-1,50)) == "") << s;
-  EXPECT_TRUE( (s = compareAndReportDifference(G.items[1], "Aged Brie",-1,50)) == "") << s;
-  EXPECT_TRUE( (s = compareAndReportDifference(G.items[2], "Aged Brie",0,50)) == "") << s;
-  EXPECT_TRUE( (s = compareAndReportDifference(G.items[3], "Aged Brie",0,50)) == "") << s;
-  EXPECT_TRUE( (s = compareAndReportDifference(G.items[4], "Aged Brie",-2,50)) == "") << s;
-  EXPECT_TRUE( (s = compareAndReportDifference(G.items[5], "Aged Brie",-2,50)) == "") << s;
-
+  EXPECT_EQ(*G.items[0],*G.createItem("Aged Brie",-1,50));
+  EXPECT_EQ(*G.items[1],*G.createItem("Aged Brie",-1,50));
+  EXPECT_EQ(*G.items[2],*G.createItem("Aged Brie",0,50));
+  EXPECT_EQ(*G.items[3],*G.createItem("Aged Brie",0,50));
+  EXPECT_EQ(*G.items[4],*G.createItem("Aged Brie",-2,50));
+  EXPECT_EQ(*G.items[5],*G.createItem("Aged Brie",-2,50));
 }
 
 TEST(GildedRoseTest, ExpiringQuality) {
@@ -203,17 +193,13 @@ TEST(GildedRoseTest, ExpiringQuality) {
 
   G.updateQuality();
 
-  std::string s;
-  EXPECT_TRUE( (s = compareAndReportDifference(G.items[0], "Normal",0,9)) == "") << s;
-  EXPECT_TRUE( (s = compareAndReportDifference(G.items[1], "Normal",-1,8)) == "") << s;
-  EXPECT_TRUE( (s = compareAndReportDifference(G.items[2], "Normal",-2,8)) == "") << s;
-  EXPECT_TRUE( (s = compareAndReportDifference(G.items[3], "Aged Brie",0,11)) == "") << s;
-  EXPECT_TRUE( (s = compareAndReportDifference(G.items[4], "Aged Brie",-1,12)) == "") << s;
-  EXPECT_TRUE( (s = compareAndReportDifference(G.items[5], "Aged Brie",-2,12)) == "") << s;
-
+  EXPECT_EQ(*G.items[0],*G.createItem("Normal",0,9));
+  EXPECT_EQ(*G.items[1],*G.createItem("Normal",-1,8));
+  EXPECT_EQ(*G.items[2],*G.createItem("Normal",-2,8));
+  EXPECT_EQ(*G.items[3],*G.createItem("Aged Brie",0,11));
+  EXPECT_EQ(*G.items[4],*G.createItem("Aged Brie",-1,12));
+  EXPECT_EQ(*G.items[5],*G.createItem("Aged Brie",-2,12));
 }
-
-
 
 #ifdef TEST_CONJURED_ITEMS
 
@@ -230,8 +216,8 @@ TEST(NewConjuredItemsTest, Day01) {
   }
   cout << "\"Conjured\" items degrade in Quality twice as fast as normal items";
 
-  std::string s;
-  EXPECT_TRUE( (s = compareAndReportDifference(G.items[0],"Conjured Mana Cake",2,4)) == "") << s;
+  EXPECT_EQ(*G.items[0],*G.createItem("Conjured Mana Cake",2,4));
+
 }
 
 TEST(NewConjuredItemsTest, Day02) {
@@ -240,14 +226,14 @@ TEST(NewConjuredItemsTest, Day02) {
   vector<Item*> items;
   GildedRose G(items);
 
-  items.push_back(G.createItem("Conjured Mana Cake", 3, 6));
+  items.push_back(G.createItem("Conjured Mana Cake", 3, 50));
 
   for (int i = 1; i <= NO_OF_DAYS; i++) {
     G.updateQuality();
   }
 
-  std::string s;
-  EXPECT_TRUE( (s = compareAndReportDifference(G.items[0],"Conjured Mana Cake",1,2)) == "") << s;
+  EXPECT_EQ(*G.items[0],*G.createItem("Conjured Mana Cake",1,46));
+
 }
 
 TEST(NewConjuredItemsTest, Day05) {
@@ -256,14 +242,21 @@ TEST(NewConjuredItemsTest, Day05) {
   vector<Item*> items;
   GildedRose G(items);
 
-  items.push_back(G.createItem("Conjured Mana Cake", 3, 6));
+  items.push_back(G.createItem("Conjured Mana Cake", 3, 50));
 
   for (int i = 1; i <= NO_OF_DAYS; i++) {
     G.updateQuality();
   }
 
-  std::string s;
-  EXPECT_TRUE( (s = compareAndReportDifference(G.items[0],"Conjured Mana Cake",-2,0)) == "") << s;
+  // Expectaction:
+  // 2, 48
+  // 1, 46
+  // 0, 44
+  // -1, 40
+  // -2, 36
+
+  EXPECT_EQ(*G.items[0],*G.createItem("Conjured Mana Cake",-2,36));
+
 
 }
 
@@ -273,13 +266,14 @@ TEST(NewConjuredItemsTest, Day20) {
   vector<Item*> items;
   GildedRose G(items);
 
-  items.push_back(G.createItem("Conjured Mana Cake", 3, 6));
+  items.push_back(G.createItem("Conjured Mana Cake", 3, 50));
 
   for (int i = 1; i <= NO_OF_DAYS; i++) {
     G.updateQuality();
   }
-  std::string s;
-  EXPECT_TRUE( (s = compareAndReportDifference(G.items[0],"Conjured Mana Cake",-17,0)) == "") << s;
+
+  EXPECT_EQ(*G.items[0],*G.createItem("Conjured Mana Cake",-17,0));
+
 }
 
 TEST(NewConjuredItemsTest, Day30) {
@@ -288,13 +282,14 @@ TEST(NewConjuredItemsTest, Day30) {
   vector<Item*> items;
   GildedRose G(items);
 
-  items.push_back(G.createItem("Conjured Mana Cake", 3, 6));
+  items.push_back(G.createItem("Conjured Mana Cake", 3, 50));
 
   for (int i = 1; i <= NO_OF_DAYS; i++) {
     G.updateQuality();
   }
 
-  std::string s;
-  EXPECT_TRUE( (s = compareAndReportDifference(G.items[0],"Conjured Mana Cake",-27,0)) == "") << s;
+
+  EXPECT_EQ(*G.items[0],*G.createItem("Conjured Mana Cake",-27,0));
+
 }
 #endif
