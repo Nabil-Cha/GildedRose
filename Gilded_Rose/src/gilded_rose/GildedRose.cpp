@@ -1,5 +1,4 @@
 #include "GildedRose.h"
-#include <memory>
 
 const std::string AGED_BRIE = "Aged Brie";
 const std::string BACKSTAGE_PASSES_TO_A_TAFKAL80ETC_CONCERT = "Backstage passes to a TAFKAL80ETC concert";
