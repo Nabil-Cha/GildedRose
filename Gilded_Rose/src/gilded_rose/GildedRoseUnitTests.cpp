@@ -5,10 +5,6 @@
 
 // #define TEST_CONJURED_ITEMS
 
-
-
-
-
 TEST(GildedRoseTest, Day01) {
   vector<shared_ptr<Item>> items;
   GildedRose G(items);
@@ -248,8 +244,6 @@ TEST(NewConjuredItemsTest, Day05) {
   // -2, 36
 
   EXPECT_EQ(*G.items[0],*G.createItem("Conjured Mana Cake",-2,36));
-
-
 }
 
 TEST(NewConjuredItemsTest, Day20) {
@@ -265,7 +259,6 @@ TEST(NewConjuredItemsTest, Day20) {
   }
 
   EXPECT_EQ(*G.items[0],*G.createItem("Conjured Mana Cake",-17,0));
-
 }
 
 TEST(NewConjuredItemsTest, Day30) {
@@ -282,6 +275,5 @@ TEST(NewConjuredItemsTest, Day30) {
 
 
   EXPECT_EQ(*G.items[0],*G.createItem("Conjured Mana Cake",-27,0));
-
 }
 #endif
