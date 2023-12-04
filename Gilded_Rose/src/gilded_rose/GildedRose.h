@@ -7,10 +7,10 @@ using namespace std;
 class GildedRose
 {
 public:
-    vector<Item*> & items;
-    GildedRose(vector<Item*> & items);
-    Item* createItem(string,int,int) const;
+    vector<shared_ptr<Item>> & items;
+    GildedRose(vector<shared_ptr<Item>> & items);
+    shared_ptr<Item> createItem(string,int,int) const;
     void updateQuality();
     virtual ~GildedRose();
-};
 
+};

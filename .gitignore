@@ -1,6 +1,9 @@
 **/.idea
 **/_deps
 
+**/build
+
+
 #Binaries
 OOAD_Gilded_Rose
 OOAD_Gilded_Rose_Tests

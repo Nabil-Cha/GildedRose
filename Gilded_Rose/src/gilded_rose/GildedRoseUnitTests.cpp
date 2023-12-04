@@ -8,8 +8,9 @@
 
 
 
+
 TEST(GildedRoseTest, Day01) {
-  vector<Item*> items;
+  vector<shared_ptr<Item>> items;
   GildedRose G(items);
 
   items.push_back(G.createItem("+5 Dexterity Vest", 10, 20));
@@ -31,11 +32,10 @@ TEST(GildedRoseTest, Day01) {
   EXPECT_EQ( *G.items[5], *G.createItem("Backstage passes to a TAFKAL80ETC concert", 14, 21));
   EXPECT_EQ( *G.items[6], *G.createItem("Backstage passes to a TAFKAL80ETC concert", 9, 50));
   EXPECT_EQ( *G.items[7], *G.createItem("Backstage passes to a TAFKAL80ETC concert", 4, 50));
-
 }
 
 TEST(GildedRoseTest, Day02) {
-  vector<Item*> items;
+  vector<shared_ptr<Item>> items;
   GildedRose G(items);
 
   items.push_back(G.createItem("+5 Dexterity Vest", 10, 20));
@@ -49,8 +49,6 @@ TEST(GildedRoseTest, Day02) {
 
   G.updateQuality();
   G.updateQuality();
-
-  std::string s;
 
   EXPECT_EQ( *G.items[0], *G.createItem("+5 Dexterity Vest",8,18));
   EXPECT_EQ( *G.items[1], *G.createItem("Aged Brie",0,2));
@@ -66,7 +64,7 @@ TEST(GildedRoseTest, Day02) {
 TEST(GildedRoseTest, Day05) {
   const int NO_OF_DAYS =5;
 
-  vector<Item*> items;
+  vector<shared_ptr<Item>> items;
   GildedRose G(items);
 
   items.push_back(G.createItem("+5 Dexterity Vest", 10, 20));
@@ -97,7 +95,7 @@ TEST(GildedRoseTest, Day05) {
 TEST(GildedRoseTest, Day20) {
   const int NO_OF_DAYS =20;
 
-  vector<Item*> items;
+  vector<shared_ptr<Item>> items;
   GildedRose G(items);
 
   items.push_back(G.createItem("+5 Dexterity Vest", 10, 20));
@@ -127,7 +125,7 @@ TEST(GildedRoseTest, Day20) {
 TEST(GildedRoseTest, Day30) {
   const int NO_OF_DAYS =30;
 
-  vector<Item*> items;
+  vector<shared_ptr<Item>> items;
   GildedRose G(items);
 
   items.push_back(G.createItem("+5 Dexterity Vest", 10, 20));
@@ -143,8 +141,6 @@ TEST(GildedRoseTest, Day30) {
     G.updateQuality();
   }
 
-  std::string s;
-
   EXPECT_EQ( *G.items[0], *G.createItem("+5 Dexterity Vest",-20,0));
   EXPECT_EQ( *G.items[1], *G.createItem("Aged Brie",-28,50));
   EXPECT_EQ( *G.items[2], *G.createItem("Elixir of the Mongoose",-25,0));
@@ -153,13 +149,10 @@ TEST(GildedRoseTest, Day30) {
   EXPECT_EQ( *G.items[5], *G.createItem("Backstage passes to a TAFKAL80ETC concert", -15, 0));
   EXPECT_EQ( *G.items[6], *G.createItem("Backstage passes to a TAFKAL80ETC concert", -20, 0));
   EXPECT_EQ( *G.items[7], *G.createItem("Backstage passes to a TAFKAL80ETC concert", -25, 0));
-
-
-
 }
 
 TEST(GildedRoseTest, MaturingItemLimitTests) {
-  vector<Item*> items;
+  vector<shared_ptr<Item>> items;
   GildedRose G(items);
 
   items.push_back(G.createItem("Aged Brie", 0, 49));
@@ -171,7 +164,6 @@ TEST(GildedRoseTest, MaturingItemLimitTests) {
 
   G.updateQuality();
 
-  std::string s;
   EXPECT_EQ(*G.items[0],*G.createItem("Aged Brie",-1,50));
   EXPECT_EQ(*G.items[1],*G.createItem("Aged Brie",-1,50));
   EXPECT_EQ(*G.items[2],*G.createItem("Aged Brie",0,50));
@@ -181,7 +173,7 @@ TEST(GildedRoseTest, MaturingItemLimitTests) {
 }
 
 TEST(GildedRoseTest, ExpiringQuality) {
-  vector<Item*> items;
+  vector<shared_ptr<Item>> items;
   GildedRose G(items);
 
   items.push_back(G.createItem("Normal", 1, 10));
@@ -206,7 +198,7 @@ TEST(GildedRoseTest, ExpiringQuality) {
 TEST(NewConjuredItemsTest, Day01) {
   const int NO_OF_DAYS = 1;
 
-  vector<Item*> items;
+  vector<shared_ptr<Item>> items;
   GildedRose G(items);
 
   items.push_back(G.createItem("Conjured Mana Cake", 3, 6));
@@ -223,7 +215,7 @@ TEST(NewConjuredItemsTest, Day01) {
 TEST(NewConjuredItemsTest, Day02) {
   const int NO_OF_DAYS = 2;
 
-  vector<Item*> items;
+  vector<shared_ptr<Item>> items;
   GildedRose G(items);
 
   items.push_back(G.createItem("Conjured Mana Cake", 3, 50));
@@ -239,7 +231,7 @@ TEST(NewConjuredItemsTest, Day02) {
 TEST(NewConjuredItemsTest, Day05) {
   const int NO_OF_DAYS = 5;
 
-  vector<Item*> items;
+  vector<shared_ptr<Item>> items;
   GildedRose G(items);
 
   items.push_back(G.createItem("Conjured Mana Cake", 3, 50));
@@ -263,7 +255,7 @@ TEST(NewConjuredItemsTest, Day05) {
 TEST(NewConjuredItemsTest, Day20) {
   const int NO_OF_DAYS = 20;
 
-  vector<Item*> items;
+  vector<shared_ptr<Item>> items;
   GildedRose G(items);
 
   items.push_back(G.createItem("Conjured Mana Cake", 3, 50));
@@ -279,7 +271,7 @@ TEST(NewConjuredItemsTest, Day20) {
 TEST(NewConjuredItemsTest, Day30) {
   const int NO_OF_DAYS = 30;
 
-  vector<Item*> items;
+  vector<shared_ptr<Item>> items;
   GildedRose G(items);
 
   items.push_back(G.createItem("Conjured Mana Cake", 3, 50));
