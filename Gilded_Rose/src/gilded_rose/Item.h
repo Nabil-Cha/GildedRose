@@ -25,6 +25,10 @@ public:
 
     bool equals(std::string name, int sellIn, int quality);
 
+    friend ostream& operator<<(ostream& os, const Item& item);
+
+    friend bool operator==(const Item &item1, const Item &item2);
+
 protected:
 
     static int MIN_QUALITY;
@@ -45,25 +49,25 @@ protected:
 class LegendaryItem : public Item {
 public:
   LegendaryItem(string name, int sellIn, int quality) : Item(name, sellIn, quality){};
-  virtual void update();
+  virtual void update() override;
 };
 
 class ConjuredItem : public Item {
 public:
   ConjuredItem(string name, int sellIn, int quality) : Item(name, sellIn, quality){};
-  virtual void update();
+  virtual void update() override;
 };
 
 class MaturingItem : public Item {
 public:
   MaturingItem(string name, int sellIn, int quality) : Item(name, sellIn, quality){};
-  virtual void update();
+  virtual void update() override;
 };
 
 class ExpiringItem : public Item {
 public:
   ExpiringItem(string name, int sellIn, int quality) : Item(name, sellIn, quality){};
-  virtual void update();
+  virtual void update() override;
 };
 
 #endif // ITEM_H

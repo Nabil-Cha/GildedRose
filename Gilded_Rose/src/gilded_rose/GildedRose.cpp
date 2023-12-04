@@ -1,5 +1,5 @@
 #include "GildedRose.h"
-
+#include <memory>
 
 const std::string AGED_BRIE = "Aged Brie";
 const std::string BACKSTAGE_PASSES_TO_A_TAFKAL80ETC_CONCERT = "Backstage passes to a TAFKAL80ETC concert";
@@ -8,29 +8,29 @@ const std::string CONJURED_MANA_CAKE = "Conjured Mana Cake";
 
 
 
-GildedRose::GildedRose(vector<Item*> & items) : items(items)
+GildedRose::GildedRose(vector<shared_ptr<Item>> & items) : items(items)
 {}
 
 GildedRose::~GildedRose() {
   for (auto & item : items) {
-    delete item;
+    item.reset();
   }
 }
 
-Item* GildedRose::createItem(string name, int sellIn, int quality) const {
+std::shared_ptr<Item> GildedRose::createItem(string name, int sellIn, int quality) const {
   if (name == AGED_BRIE) {
-    return new MaturingItem(name,sellIn,quality);
+    return make_shared<MaturingItem>(name,sellIn,quality);
   }
   if (name == BACKSTAGE_PASSES_TO_A_TAFKAL80ETC_CONCERT) {
-    return new ExpiringItem(name,sellIn,quality);
+    return make_shared<ExpiringItem>(name,sellIn,quality);
   }
   if (name == SULFURAS_HAND_OF_RAGNAROS) {
-    return new LegendaryItem(name,sellIn,quality);
+    return make_shared<LegendaryItem>(name,sellIn,quality);
   }
   if (name == CONJURED_MANA_CAKE) {
-    return new ConjuredItem(name,sellIn,quality);
+    return make_shared<ConjuredItem>(name,sellIn,quality);
   }
-  return new Item(name, sellIn, quality);
+  return make_shared<Item>(name, sellIn, quality);
 }
 
 
