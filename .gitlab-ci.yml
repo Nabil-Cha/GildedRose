@@ -38,7 +38,7 @@ test:
     - ./src/gilded_rose/OOAD_Gilded_Rose_Tests >> ../report.txt 2>&1
     - ./src/gilded_rose/OOAD_Gilded_Rose_Tests --gtest_output="xml:report.xml"
     - mv report.xml ..
-    - test -f ../report.txt && grep -L "FAILED" ../report.txt
+    - grep -L "FAILED" ../report.txt
 #  allow_failure: true
   artifacts:
     paths:
