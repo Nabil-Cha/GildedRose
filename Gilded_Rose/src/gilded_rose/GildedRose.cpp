@@ -1,12 +1,5 @@
 #include "GildedRose.h"
 
-const std::string AGED_BRIE = "Aged Brie";
-const std::string BACKSTAGE_PASSES_TO_A_TAFKAL80ETC_CONCERT = "Backstage passes to a TAFKAL80ETC concert";
-const std::string SULFURAS_HAND_OF_RAGNAROS = "Sulfuras, Hand of Ragnaros";
-const std::string CONJURED_MANA_CAKE = "Conjured Mana Cake";
-
-
-
 GildedRose::GildedRose(vector<shared_ptr<Item>> & items) : items(items)
 {}
 

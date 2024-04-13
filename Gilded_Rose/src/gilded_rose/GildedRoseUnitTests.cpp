@@ -3,9 +3,10 @@
 #include "GildedRose.h"
 #include "Item.h"
 
+// Uncomment the following line after implementing conjured items (follow-up of Lab 2)
 // #define TEST_CONJURED_ITEMS
 
-TEST(GildedRoseTest, Day01) {
+TEST(GildedRoseTest, AfterDay01) {
   vector<shared_ptr<Item>> items;
   GildedRose G(items);
 
@@ -30,7 +31,7 @@ TEST(GildedRoseTest, Day01) {
   EXPECT_EQ( *G.items[7], *G.createItem("Backstage passes to a TAFKAL80ETC concert", 4, 50));
 }
 
-TEST(GildedRoseTest, Day02) {
+TEST(GildedRoseTest, AfterDay02) {
   vector<shared_ptr<Item>> items;
   GildedRose G(items);
 
@@ -57,7 +58,7 @@ TEST(GildedRoseTest, Day02) {
 
 }
 
-TEST(GildedRoseTest, Day05) {
+TEST(GildedRoseTest, AfterDay05) {
   const int NO_OF_DAYS =5;
 
   vector<shared_ptr<Item>> items;
@@ -88,7 +89,7 @@ TEST(GildedRoseTest, Day05) {
 
 }
 
-TEST(GildedRoseTest, Day20) {
+TEST(GildedRoseTest, AfterDay20) {
   const int NO_OF_DAYS =20;
 
   vector<shared_ptr<Item>> items;
@@ -118,7 +119,7 @@ TEST(GildedRoseTest, Day20) {
 
 }
 
-TEST(GildedRoseTest, Day30) {
+TEST(GildedRoseTest, AfterDay30) {
   const int NO_OF_DAYS =30;
 
   vector<shared_ptr<Item>> items;
@@ -168,7 +169,7 @@ TEST(GildedRoseTest, MaturingItemLimitTests) {
   EXPECT_EQ(*G.items[5],*G.createItem("Aged Brie",-2,50));
 }
 
-TEST(GildedRoseTest, ExpiringQuality) {
+TEST(GildedRoseTest, ExpiringQualityTests) {
   vector<shared_ptr<Item>> items;
   GildedRose G(items);
 
