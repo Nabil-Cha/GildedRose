@@ -192,7 +192,7 @@ TEST(GildedRoseTest, ExpiringQualityTests) {
 
 #ifdef TEST_CONJURED_ITEMS
 
-TEST(NewConjuredItemsTest, Day01) {
+TEST(NewConjuredItemsTest, AfterDay01) {
   const int NO_OF_DAYS = 1;
 
   vector<shared_ptr<Item>> items;
@@ -209,7 +209,7 @@ TEST(NewConjuredItemsTest, Day01) {
 
 }
 
-TEST(NewConjuredItemsTest, Day02) {
+TEST(NewConjuredItemsTest, AfterDay02) {
   const int NO_OF_DAYS = 2;
 
   vector<shared_ptr<Item>> items;
@@ -225,7 +225,7 @@ TEST(NewConjuredItemsTest, Day02) {
 
 }
 
-TEST(NewConjuredItemsTest, Day05) {
+TEST(NewConjuredItemsTest, AfterDay05) {
   const int NO_OF_DAYS = 5;
 
   vector<shared_ptr<Item>> items;
@@ -247,7 +247,7 @@ TEST(NewConjuredItemsTest, Day05) {
   EXPECT_EQ(*G.items[0],*G.createItem("Conjured Mana Cake",-2,36));
 }
 
-TEST(NewConjuredItemsTest, Day20) {
+TEST(NewConjuredItemsTest, AfterDay20) {
   const int NO_OF_DAYS = 20;
 
   vector<shared_ptr<Item>> items;
@@ -262,7 +262,7 @@ TEST(NewConjuredItemsTest, Day20) {
   EXPECT_EQ(*G.items[0],*G.createItem("Conjured Mana Cake",-17,0));
 }
 
-TEST(NewConjuredItemsTest, Day30) {
+TEST(NewConjuredItemsTest, AfterDay30) {
   const int NO_OF_DAYS = 30;
 
   vector<shared_ptr<Item>> items;
