@@ -1,14 +1,19 @@
 #include "GildedRose.h"
 
-GildedRose::GildedRose(vector<Item*> & items) : items(items)
+GildedRose::GildedRose(vector<shared_ptr<Item>> & items) : items(items)
 {}
 
 GildedRose::~GildedRose() {
   for (auto & item : items) {
-    delete item;
+    item.reset();
   }
 }
-    
+
+std::shared_ptr<Item> GildedRose::createItem(string name, int sellIn, int quality) const {
+  return make_shared<Item>(name, sellIn, quality);
+}
+
+
 void GildedRose::updateQuality()
 {
     for (int i = 0; i < items.size(); i++)
@@ -85,6 +90,5 @@ void GildedRose::updateQuality()
     }
 }
 
-Item* GildedRose::createItem(string name, int sellIn, int quality) const {
-  return new Item(name, sellIn, quality);
-}
+
+    

@@ -10,16 +10,18 @@
 #include "ItemTypes.h"
 
 
-bool Item::equals(const std::string name, int sellIn, int quality) {
-  return this->name== name && 
-    this->sellIn == sellIn &&
-    this->quality == quality;
-}
-
 ostream& operator<<(ostream& s, const Item &item) {
   s << item.name << ", " << item.sellIn << ", " << item.quality;
-  return s; 
+  return s;
 }
+
+
+bool operator==(const Item &item1, const Item &item2) {
+  return item1.name == item2.name &&
+         item1.sellIn == item2.sellIn &&
+         item1.quality == item2.quality;
+}
+
 
 ItemType Item::typeOf() const {
   if (name == "Backstage passes to a TAFKAL80ETC concert") {

@@ -1,13 +1,14 @@
 #include "GildedRose.h"
 
 #include <iostream>
+#include <memory>
 
 using namespace std;
 
 
 int main()
 {
-  vector<Item*> items;
+  vector<shared_ptr<Item>> items;
   GildedRose G(items);
 
   items.push_back(G.createItem("+5 Dexterity Vest", 10, 20));
@@ -27,7 +28,7 @@ int main()
   {
     cout << "-------- day " << day << " --------" << endl;
     cout << "name, sellInDays, quality" << endl;
-    for (vector<Item*>::iterator i = items.begin(); i != items.end(); i++)
+    for (vector<shared_ptr<Item>>::iterator i = items.begin(); i != items.end(); i++)
     {
       cout << *(*i) << endl;
     }
