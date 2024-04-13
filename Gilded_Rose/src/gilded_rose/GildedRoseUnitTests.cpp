@@ -4,7 +4,7 @@
 #include "Item.h"
 
 // Uncomment the following line after implementing conjured items (follow-up of Lab 2)
-#define TEST_CONJURED_ITEMS
+// #define TEST_CONJURED_ITEMS
 
 TEST(GildedRoseTest, AfterDay01) {
   vector<shared_ptr<Item>> items;
