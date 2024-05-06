@@ -14,7 +14,7 @@ about: Template for evaluation of lab results
 
 # Preparation for inheritance
 - [ ] *item->name* was replaced by *item->typeOf()*
-- [ ] updateQuality() contains 5 disjoint if's
+- [ ] updateQuality() contains 5 disjoint if's or exactly one well-formed switch statement
 
 # General
 - [ ] Code published in time?
