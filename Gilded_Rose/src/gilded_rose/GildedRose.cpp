@@ -14,6 +14,7 @@ GildedRose::~GildedRose() {
   }
 }
 
+
 std::shared_ptr<Item> GildedRose::createItem(const string &name, int sellIn, int quality) {
   return make_shared<Item>(name, sellIn, quality);
 }
