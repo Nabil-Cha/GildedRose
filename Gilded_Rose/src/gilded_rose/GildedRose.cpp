@@ -24,7 +24,7 @@ void GildedRose::updateQuality() const{
         // Determine the type of item
         ItemType type = item->typeOf();
 
-        // LEGENDARY items (e.g., "Sulfuras") do not change in quality or sellIn, so skip them
+        // LEGENDARY items (e.g., "Sulfuras") don't change in quality or sellIn, so skip them
         if (type == LEGENDARY) {
             continue;
         }
@@ -46,7 +46,7 @@ void GildedRose::updateQuality() const{
             updateConjuredItemQuality(item);
         }
         else if (type == NORMAL) {
-            // Normal items type
+            // Regular items type
             updateRegularItemQuality(item);
         }
     }
@@ -76,7 +76,7 @@ void GildedRose::updateAgedBrieQuality(const std::shared_ptr<Item> &item) {
     }
 }
 
-//conjured items lose their value twice as fast as normal items
+//conjured items lose their quality twice as fast as regular items
 void GildedRose::updateConjuredItemQuality(const std::shared_ptr<Item> &item) {
     if (item->quality > 0) {
         item->quality -= 2;  // Degrade twice as fast
