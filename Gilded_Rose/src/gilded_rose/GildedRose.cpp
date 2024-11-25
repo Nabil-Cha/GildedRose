@@ -19,6 +19,7 @@ std::shared_ptr<Item> GildedRose::createItem(const string &name, int sellIn, int
 }
 
 
+
 void GildedRose::updateQuality() const{
     for (auto &item : items) {
         // Determine the type of item
