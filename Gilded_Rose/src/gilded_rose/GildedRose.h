@@ -4,6 +4,7 @@
 #include <memory>
 #include <string>
 #include <vector>
+#include "ItemTypes.h"
 
 using namespace std;
 
@@ -13,12 +14,8 @@ public:
 
     explicit GildedRose(vector<shared_ptr<Item>> &items);
     static shared_ptr<Item> createItem(const string &, int, int);
-    void updateQuality() const;
-    static void updateRegularItemQuality(const shared_ptr<Item> &item);
-    static void updateAgedBrieQuality(const shared_ptr<Item> &item);
-    static void updateBackstagePassQuality(const shared_ptr<Item> &item);
-    static void updateConjuredItemQuality(const std::shared_ptr<Item> &item);
-    static void updateSellIn(const shared_ptr<Item> &item) ;
+    void updateQuality();
+
     virtual ~GildedRose();
 };
 #endif // GILDEDROSE_H

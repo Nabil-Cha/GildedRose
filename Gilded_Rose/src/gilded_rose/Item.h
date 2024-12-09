@@ -15,19 +15,22 @@
 
 using namespace std;
 
-enum ItemType { LEGENDARY, CONJURED, MATURING, EXPIRING, NORMAL };
 
 class Item {
 public:
+
   string name;
   int sellIn;
   int quality;
-  Item(std::string name, int sellIn, int quality) : name(name), sellIn(sellIn), quality(quality)
+  Item(const std::string &name, int sellIn, int quality) : name(name), sellIn(sellIn), quality(quality)
   {};
-  ItemType typeOf() const;
+  virtual void updateQuality() = 0;
 
   friend ostream& operator<<(ostream& os, const Item& item);
   friend bool operator==(const Item &item1, const Item &item2);
+
+  virtual ~Item() = default;
+
 
 protected:
 

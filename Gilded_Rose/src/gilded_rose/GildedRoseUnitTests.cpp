@@ -190,7 +190,6 @@ TEST(GildedRoseTest, ExpiringQualityTests) {
   EXPECT_EQ(*G.items[5],*G.createItem("Aged Brie",-2,12));
 }
 
-#ifdef TEST_CONJURED_ITEMS
 
 TEST(NewConjuredItemsTest, AfterDay01) {
   const int NO_OF_DAYS = 1;
@@ -277,4 +276,3 @@ TEST(NewConjuredItemsTest, AfterDay30) {
 
   EXPECT_EQ(*G.items[0],*G.createItem("Conjured Mana Cake",-27,0));
 }
-#endif

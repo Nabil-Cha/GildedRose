@@ -14,27 +14,37 @@ using namespace std;
 
 #include "Item.h"
 
-/* We should use inheritance but the goblin will not let me do it!
+//We should use inheritance but the goblin will not let me do it!
 // Do not delete this code. You will need it!
 class LegendaryItem : public Item {
 public:
-  LegendaryItem(string name, int sellIn, int quality) : Item(name, sellIn, quality){};
+  LegendaryItem(const string &name, int sellIn, int quality) : Item(name, sellIn, quality){};
+  void updateQuality() override;
 };
 
 class ConjuredItem : public Item {
 public:
-  ConjuredItem(string name, int sellIn, int quality) : Item(name, sellIn, quality){};
+  ConjuredItem(const string &name, int sellIn, int quality) : Item(name, sellIn, quality){};
+  void updateQuality() override;
 };
 
 class MaturingItem : public Item {
 public:
-  MaturingItem(string name, int sellIn, int quality) : Item(name, sellIn, quality){};
+  MaturingItem(const string &name, int sellIn, int quality) : Item(name, sellIn, quality){};
+  void updateQuality() override;
 };
 
 class ExpiringItem : public Item {
 public:
-  ExpiringItem(string name, int sellIn, int quality) : Item(name, sellIn, quality){};
+  ExpiringItem(const string &name, int sellIn, int quality) : Item(name, sellIn, quality){};
+  void updateQuality() override;
 };
-*/
+
+class RegularItem : public Item {
+  public:
+  RegularItem(const string &name, int sellIn, int quality) : Item(name, sellIn, quality){};
+  void updateQuality() override;
+};
+
 
 #endif // GILDEDROSE_ITEMTYPES_H
