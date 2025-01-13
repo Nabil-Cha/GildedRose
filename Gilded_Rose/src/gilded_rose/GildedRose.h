@@ -1,17 +1,21 @@
+#ifndef GILDEDROSE_H
+#define GILDEDROSE_H
+#include "Item.h"
+#include <memory>
 #include <string>
 #include <vector>
-#include <memory>
-#include "Item.h"
+#include "ItemTypes.h"
 
 using namespace std;
 
-class GildedRose
-{
+class GildedRose {
 public:
-    vector<shared_ptr<Item>> & items;
-    GildedRose(vector<shared_ptr<Item>> & items);
-    shared_ptr<Item> createItem(string,int,int) const;
-    void updateQuality();
-    virtual ~GildedRose();
+    vector<shared_ptr<Item>> &items;
 
+    explicit GildedRose(vector<shared_ptr<Item>> &items);
+    static shared_ptr<Item> createItem(const string &, int, int);
+    void updateQuality();
+
+    virtual ~GildedRose();
 };
+#endif // GILDEDROSE_H
