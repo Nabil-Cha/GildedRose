@@ -7,10 +7,13 @@ int main() {
 
     Observer *batteryApp = new BatteryApp(*systemBattery, "Battery App");
 
+    Observer *batteryLogger = new BatteryLogger(*systemBattery);
+
     systemBattery->setBatteryLevel(87);
 
-    systemBattery->setBatteryLevel(85);
+    //systemBattery->setBatteryLevel(85);
 
+    delete batteryLogger;
     delete batteryApp;
     delete systemBattery;
 
