@@ -1,6 +1,6 @@
 #include <iostream>
-#include "NaviEconomic.h"
+#include "EconomicStrategy.h"
 
-void NaviEconomic::calculateRoute() {
+void EconomicStrategy::calculateRoute() {
     std::cout << "Calculating most economic Route...\n";
 }

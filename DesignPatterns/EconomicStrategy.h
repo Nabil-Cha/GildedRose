@@ -2,10 +2,11 @@
 #define NAVIECONOMIC_H
 
 
+#include "INavigationStrategy.h"
 #include "Navigation.h"
 
-class NaviEconomic: public Navigation {
-private:
+class EconomicStrategy: public INavigationStrategy {
+public:
     void calculateRoute() override;
 };
 

@@ -1,7 +1,7 @@
 #include <iostream>
-#include "NaviFast.h"
+#include "FastStrategy.h"
 
-void NaviFast::calculateRoute() {
+void FastStrategy::calculateRoute() {
         std::cout << "Calculating fastest Route...\n";
 }
 

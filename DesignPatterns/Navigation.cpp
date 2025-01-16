@@ -2,11 +2,26 @@
 #include <iostream>
 
 
-Navigation::Navigation(){
+Navigation::Navigation(INavigationStrategy *strategy)
+:strategy( strategy ){
 }
 void Navigation::init() {
     std::cout << "Welcome to the Simulator of Navigation Devices!" << std::endl;
 
-    this->calculateRoute();
+    strategy->calculateRoute();
+
+
 }
+
+void Navigation::setStrategy(INavigationStrategy *newstrategy) {
+    if(strategy != newstrategy) {
+        delete strategy;
+        strategy = newstrategy;
+    }
+}
+
+Navigation::~Navigation() {
+    delete strategy;
+}
+
 

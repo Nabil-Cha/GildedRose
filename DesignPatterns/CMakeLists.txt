@@ -3,4 +3,5 @@ project(Strategy)
 
 set(CMAKE_CXX_STANDARD 14)
 
-add_executable(Inheritance main.cpp Navigation.cpp Navigation.h NaviEconomic.cpp NaviEconomic.h NaviFast.cpp NaviFast.h NaviScenic.cpp NaviScenic.h)
+add_executable(Inheritance main.cpp Navigation.cpp Navigation.h EconomicStrategy.cpp EconomicStrategy.h FastStrategy.cpp FastStrategy.h ScenicStrategy.cpp ScenicStrategy.h
+        INavigationStrategy.h)

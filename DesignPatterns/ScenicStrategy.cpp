@@ -1,6 +1,6 @@
 #include <iostream>
-#include "NaviScenic.h"
+#include "ScenicStrategy.h"
 
-void NaviScenic::calculateRoute() {
+void ScenicStrategy::calculateRoute() {
     std::cout << "Calculating most scenic Route...\n";
 }

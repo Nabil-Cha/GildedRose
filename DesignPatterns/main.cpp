@@ -1,15 +1,31 @@
 #include <iostream>
 
 #include "Navigation.h"
-#include "NaviEconomic.h"
-#include "NaviFast.h"
-#include "NaviScenic.h"
+#include "EconomicStrategy.h"
+#include "FastStrategy.h"
+#include "ScenicStrategy.h"
 
 int main() {
-    NaviFast c;
+    //NaviFast c;
     //NaviScenic c;
     //NaviEconomic c;
-    c.init();
+   // c.init();
+
+    INavigationStrategy* fastStr = new FastStrategy();
+    Navigation navigator(fastStr);
+    navigator.init();
+
+    ScenicStrategy* scenic = new ScenicStrategy();
+    navigator.setStrategy(scenic);
+    navigator.init();
+
+    EconomicStrategy* ec = new EconomicStrategy();
+    navigator.setStrategy(ec);
+    navigator.init();
+
+    delete fastStr;
+    delete scenic;
+    delete ec;
 
     return 0;
 }

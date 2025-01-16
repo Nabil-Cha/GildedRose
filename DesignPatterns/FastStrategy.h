@@ -2,9 +2,10 @@
 #define NAVIFAST_H
 
 
+#include "INavigationStrategy.h"
 #include "Navigation.h"
 
-    class NaviFast: public Navigation {
+    class FastStrategy: public INavigationStrategy {
     private:
         void calculateRoute() override;
     };
