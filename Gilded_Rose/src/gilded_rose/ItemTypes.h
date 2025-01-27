@@ -46,5 +46,4 @@ class RegularItem : public Item {
   void updateQuality() override;
 };
 
-
 #endif // GILDEDROSE_ITEMTYPES_H
