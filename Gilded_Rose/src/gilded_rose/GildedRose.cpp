@@ -21,7 +21,7 @@ std::shared_ptr<Item> GildedRose::createItem(const string &name, int sellIn, int
   } else if (name.find("Conjured") != string::npos) {
     return make_shared<ConjuredItem>(name, sellIn, quality);
   } else {
-    return make_shared<RegularItem>(name, sellIn, quality);  // Fallback for regular items
+    return make_shared<NormalItem>(name, sellIn, quality);  // Fallback for regular items
   }
 }
 

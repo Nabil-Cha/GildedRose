@@ -5,6 +5,7 @@ add_library(gilded_rose STATIC
         "Item.cpp"
         "Item.h"
         ItemTypes.h
+        ItemTypes.cpp
 )
 target_include_directories(gilded_rose PUBLIC .)
 
