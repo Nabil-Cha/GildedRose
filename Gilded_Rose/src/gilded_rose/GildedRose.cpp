@@ -26,6 +26,7 @@ std::shared_ptr<Item> GildedRose::createItem(const string &name, int sellIn, int
 }
 
 
+
 void GildedRose::updateQuality() {
   for (auto &item : items) {
     item->updateQuality();
