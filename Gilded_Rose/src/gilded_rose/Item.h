@@ -17,11 +17,13 @@ using namespace std;
 
 
 class Item {
-public:
+protected:
 
   string name;
   int sellIn;
   int quality;
+
+public:
   Item(const std::string &name, int sellIn, int quality) : name(name), sellIn(sellIn), quality(quality)
   {};
   virtual void updateQuality() = 0;

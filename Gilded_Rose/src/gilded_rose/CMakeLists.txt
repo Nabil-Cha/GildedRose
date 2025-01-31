@@ -6,6 +6,9 @@ add_library(gilded_rose STATIC
         "Item.h"
         ItemTypes.h
         ItemTypes.cpp
+        ItemCreator.h
+        ConcreteItemCreator.cpp
+        ConcreteItemCreator.h
 )
 target_include_directories(gilded_rose PUBLIC .)
 

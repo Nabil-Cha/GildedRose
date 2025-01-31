@@ -40,9 +40,9 @@ public:
   void updateQuality() override;
 };
 
-class NormalItem : public Item {
+class RegularItem : public Item {
   public:
-  NormalItem(const string &name, int sellIn, int quality) : Item(name, sellIn, quality){};
+  RegularItem(const string &name, int sellIn, int quality) : Item(name, sellIn, quality){};
   void updateQuality() override;
 };
 

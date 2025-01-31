@@ -13,7 +13,7 @@ public:
     vector<shared_ptr<Item>> &items;
 
     explicit GildedRose(vector<shared_ptr<Item>> &items);
-    static shared_ptr<Item> createItem(const string &, int, int);
+    shared_ptr<Item> createItem(const string &, int, int);
     void updateQuality();
 
     virtual ~GildedRose();

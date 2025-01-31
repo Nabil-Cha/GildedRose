@@ -60,7 +60,7 @@ void ExpiringItem::updateQuality() {
 }
 
 
-void NormalItem::updateQuality() {
+void RegularItem::updateQuality() {
     if (quality > 0) {
         quality--;
     }
