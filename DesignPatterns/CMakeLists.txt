@@ -10,4 +10,5 @@ add_executable(Inheritance main.cpp Navigation.cpp Navigation.h EconomicStrategy
         Displaystrategy2D.cpp
         Displaystrategy2D.h
         DisplayStrategy3D.cpp
-        DisplayStrategy3D.h)
+        DisplayStrategy3D.h
+)

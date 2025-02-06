@@ -8,7 +8,8 @@
 
 
 class DisplayStrategy3D : public DisplayStrategy {
-
+    public:
+void display() override;
 };
 
 

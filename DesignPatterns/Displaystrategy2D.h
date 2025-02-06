@@ -8,6 +8,8 @@
 
 
 class Displaystrategy2D : public  DisplayStrategy{
+    public:
+    void display() override;
 
 };
 

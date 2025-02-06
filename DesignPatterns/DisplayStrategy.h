@@ -9,7 +9,9 @@
 
 class DisplayStrategy  {
 public:
-    virtual void showRoute() = 0;
+    virtual void display() = 0;
+    virtual ~DisplayStrategy() = default;
+
 };
 
 
