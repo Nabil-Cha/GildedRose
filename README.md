@@ -108,9 +108,3 @@ The test suite includes multi-day inventory updates, expiration behavior, qualit
 - Implementing extensible product-specific business logic
 - Writing automated unit tests and checking boundary conditions
 - Working with CMake, Git and continuous integration
-
-## Academic Context & Acknowledgements
-
-Developed as part of the OOAD laboratory at Hochschule Darmstadt (University of Applied Sciences), using the provided course materials and the Gilded Rose Refactoring Kata as a foundation.
-
-Original exercise reference: [Gilded Rose Refactoring Kata](https://github.com/emilybache/GildedRose-Refactoring-Kata).
